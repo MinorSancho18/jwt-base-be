@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Profesor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        input[type="tel"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: #555;
+        }
+        
+        .info-box strong {
+            color: #333;
+        }
+        
+        .cedula-info {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #666;
+            display: none;
+        }
+        
+        .cedula-info.active {
+            display: block;
+        }
+        
+        .cedula-info em {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            grid-column: 1 / 3;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-reset {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-reset:hover {
+            background: #e0e0e0;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        .api-example {
+            background: #f5f5f5;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+        
+        .api-example h3 {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .api-example pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 12px;
+            border-radius: 3px;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Crear Profesor</h1>
+        <p class="subtitle">Formulario para registrar un nuevo profesor con información de cédula</p>
+        
+        <div class="info-box">
+            <strong>ℹ️ Tipo de Cédula:</strong> Selecciona el tipo de cédula para validar automáticamente la cantidad de dígitos.
+        </div>
+        
+        <form id="profesorForm">
+            <!-- Datos Personales -->
+            <fieldset>
+                <legend style="font-weight: 600; margin-bottom: 15px; color: #333;">Datos Personales</legend>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre <span class="required">*</span></label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="correo">Correo <span class="required">*</span></label>
+                        <input type="email" id="correo" name="correo" placeholder="Ej: juan@ejemplo.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edad">Edad <span class="required">*</span></label>
+                        <input type="number" id="edad" name="edad" min="18" max="65" placeholder="Ej: 35" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="salario">Salario (USD) <span class="required">*</span></label>
+                        <input type="number" id="salario" name="salario" step="0.01" min="1" max="9999.99" placeholder="Ej: 2500.00" required>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <!-- Información de Cédula -->
+            <fieldset style="margin-top: 25px;">
+                <legend style="font-weight: 600; margin-bottom: 15px; color: #333;">Información de Cédula</legend>
+                
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="tipoCedula">Tipo de Cédula <span class="required">*</span></label>
+                        <select id="tipoCedula" name="tipoCedula" required>
+                            <option value="">-- Selecciona un tipo --</option>
+                            <option value="1" data-digitos="9">Física (FIS) - 9 dígitos</option>
+                            <option value="2" data-digitos="12">Jurídica (JUR) - 12 dígitos</option>
+                            <option value="3" data-digitos="10">Pasaporte (PAS) - 10 dígitos</option>
+                        </select>
+                        <div id="cedulaInfo" class="cedula-info">
+                            <strong>Formato esperado:</strong> La cédula debe tener exactamente <em id="digitosEsperados">--</em> dígitos numéricos.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="cedula">Número de Cédula <span class="required">*</span></label>
+                        <input type="tel" id="cedula" name="cedula" placeholder="Ej: 123456789" inputmode="numeric" required>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <!-- Información Académica -->
+            <fieldset style="margin-top: 25px;">
+                <legend style="font-weight: 600; margin-bottom: 15px; color: #333;">Información Académica</legend>
+                
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="genero">Género <span class="required">*</span></label>
+                        <select id="genero" name="genero" required>
+                            <option value="">-- Selecciona un género --</option>
+                            <option value="1">Masculino</option>
+                            <option value="2">Femenino</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <div class="button-group">
+                <button type="reset" class="btn-reset">Limpiar</button>
+                <button type="submit" class="btn-submit">Crear Profesor</button>
+            </div>
+        </form>
+        
+        <div class="api-example">
+            <h3>📡 Ejemplo de Payload API (POST /api/profesores)</h3>
+            <pre id="payloadExample">{
+  "nombre": "Juan Pérez",
+  "correo": "juan@ejemplo.com",
+  "edad": 35,
+  "salario": 2500.00,
+  "generoId": 1,
+  "cedula": "123456789",
+  "tipoCedulaId": 1
+}</pre>
+        </div>
+    </div>
+    
+    <script>
+        const form = document.getElementById('profesorForm');
+        const tipoCedulaSelect = document.getElementById('tipoCedula');
+        const cedulaInput = document.getElementById('cedula');
+        const cedulaInfo = document.getElementById('cedulaInfo');
+        const digitosEsperados = document.getElementById('digitosEsperados');
+        const payloadExample = document.getElementById('payloadExample');
+        
+        // Actualizar información de dígitos cuando cambia el tipo de cédula
+        tipoCedulaSelect.addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const digitos = selectedOption.dataset.digitos;
+            
+            if (digitos) {
+                digitosEsperados.textContent = digitos;
+                cedulaInfo.classList.add('active');
+                cedulaInput.maxLength = digitos;
+                cedulaInput.pattern = `\\d{${digitos}}`;
+            } else {
+                cedulaInfo.classList.remove('active');
+                cedulaInput.maxLength = '';
+                cedulaInput.pattern = '';
+            }
+            
+            updatePayload();
+        });
+        
+        // Validar que solo sean números en el campo de cédula
+        cedulaInput.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            updatePayload();
+        });
+        
+        // Actualizar el payload de ejemplo
+        function updatePayload() {
+            const payload = {
+                nombre: document.getElementById('nombre').value || "Juan Pérez",
+                correo: document.getElementById('correo').value || "juan@ejemplo.com",
+                edad: parseInt(document.getElementById('edad').value) || 35,
+                salario: parseFloat(document.getElementById('salario').value) || 2500.00,
+                generoId: parseInt(document.getElementById('genero').value) || 1,
+                cedula: cedulaInput.value || "123456789",
+                tipoCedulaId: parseInt(tipoCedulaSelect.value) || 1
+            };
+            
+            payloadExample.textContent = JSON.stringify(payload, null, 2);
+        }
+        
+        // Actualizar payload cuando cambian los inputs
+        form.addEventListener('input', updatePayload);
+        
+        // Manejar submit del formulario
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const payload = {
+                nombre: document.getElementById('nombre').value,
+                correo: document.getElementById('correo').value,
+                edad: parseInt(document.getElementById('edad').value),
+                salario: parseFloat(document.getElementById('salario').value),
+                generoId: parseInt(document.getElementById('genero').value),
+                cedula: cedulaInput.value,
+                tipoCedulaId: parseInt(tipoCedulaSelect.value)
+            };
+            
+            console.log('Payload a enviar:', payload);
+            
+            // Aquí irá la llamada a la API
+            alert('✅ Validación completada!\n\nPayload:\n' + JSON.stringify(payload, null, 2) + '\n\nEsta es una demo. En producción se enviaría a POST /api/profesores');
+        });
+    </script>
+</body>
+</html>
